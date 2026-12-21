@@ -2,8 +2,8 @@
  "note": "Trimmed by scripts/wfp-prices-trim.py from WFP's Sudan price database on HDX. Each price is read in the file for the month given; prevMonth and yearAgo are the same item's figures one month and twelve months earlier, left out when the file has none. Prices are Sudanese pounds.",
  "source": "https://data.humdata.org/dataset/wfp-food-prices-for-sudan",
  "license": "CC BY-IGO",
- "fetched": "2026-11-21",
- "latest": "2026-10",
+ "fetched": "2026-12-21",
+ "latest": "2026-11",
  "markets": [
   {
    "market": "Al Fashir",
@@ -15,109 +15,82 @@
      "commodity": "Beans (fava, egyptian)",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-04",
-     "price": 6156,
-     "yearAgo": 8750
+     "month": "2026-11",
+     "price": 15562.5
     },
     {
      "commodity": "Meat (beef)",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-04",
-     "price": 10813,
-     "yearAgo": 12500
+     "month": "2026-11",
+     "price": 18562.5
     },
     {
      "commodity": "Meat (goat)",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-04",
-     "price": 11875,
-     "yearAgo": 11750
+     "month": "2026-11",
+     "price": 19812.5
     },
     {
      "commodity": "Milk (powder)",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-04",
-     "price": 25750,
-     "yearAgo": 33750
-    },
-    {
-     "commodity": "Millet",
-     "unit": "3.5 KG",
-     "type": "retail",
-     "month": "2025-10",
-     "price": 370833,
-     "prevMonth": 345000,
-     "yearAgo": 9375
+     "month": "2026-11",
+     "price": 53437.5
     },
     {
      "commodity": "Oil (vegetable)",
      "unit": "L",
      "type": "retail",
-     "month": "2026-04",
-     "price": 3656,
-     "yearAgo": 5675
+     "month": "2026-11",
+     "price": 20031.25
     },
     {
      "commodity": "Onions",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-04",
-     "price": 3325,
-     "yearAgo": 6250
+     "month": "2026-11",
+     "price": 8687.5
     },
     {
      "commodity": "Salt (iodised)",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-04",
-     "price": 2500,
-     "yearAgo": 5875
-    },
-    {
-     "commodity": "Sorghum",
-     "unit": "3 KG",
-     "type": "retail",
-     "month": "2025-10",
-     "price": 339583,
-     "prevMonth": 334792,
-     "yearAgo": 6969
+     "month": "2026-11",
+     "price": 6093.75
     },
     {
      "commodity": "Sorghum (food aid)",
      "unit": "3 KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 13625
+     "month": "2026-11",
+     "price": 13000,
+     "prevMonth": 13625
     },
     {
      "commodity": "Sugar",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-04",
-     "price": 6034,
-     "yearAgo": 14000
+     "month": "2026-11",
+     "price": 12493.75
     },
     {
      "commodity": "Tomatoes (dried)",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-04",
-     "price": 6719,
-     "yearAgo": 14250
+     "month": "2026-11",
+     "price": 29812.5
     },
     {
      "commodity": "Wheat flour",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-04",
-     "price": 3438,
-     "yearAgo": 6000
+     "month": "2026-11",
+     "price": 9500
     }
    ],
-   "latest": "2026-10"
+   "latest": "2026-11"
   },
   {
    "market": "Damazin",
@@ -129,112 +102,112 @@
      "commodity": "Beans (fava, egyptian)",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 16906,
-     "prevMonth": 14188,
-     "yearAgo": 7375
+     "month": "2026-11",
+     "price": 19500,
+     "prevMonth": 16906,
+     "yearAgo": 7250
     },
     {
      "commodity": "Meat (beef)",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 39000,
-     "prevMonth": 39500,
-     "yearAgo": 24000
+     "month": "2026-11",
+     "price": 44000,
+     "prevMonth": 39000,
+     "yearAgo": 20667
     },
     {
      "commodity": "Meat (goat)",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 63750,
-     "prevMonth": 58750,
-     "yearAgo": 29500
+     "month": "2026-11",
+     "price": 66000,
+     "prevMonth": 63750,
+     "yearAgo": 30000
     },
     {
      "commodity": "Milk (powder)",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 59875,
-     "prevMonth": 58750,
-     "yearAgo": 29250
+     "month": "2026-11",
+     "price": 65666.67,
+     "prevMonth": 59875,
+     "yearAgo": 24500
     },
     {
      "commodity": "Millet",
      "unit": "3.5 KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 20031,
-     "prevMonth": 16500,
-     "yearAgo": 9125
+     "month": "2026-11",
+     "price": 18916.5,
+     "prevMonth": 20031,
+     "yearAgo": 10208
     },
     {
      "commodity": "Oil (vegetable)",
      "unit": "L",
      "type": "retail",
-     "month": "2026-10",
-     "price": 44656,
-     "prevMonth": 31200,
-     "yearAgo": 11500
+     "month": "2026-11",
+     "price": 48333.33,
+     "prevMonth": 44656,
+     "yearAgo": 11163
     },
     {
      "commodity": "Onions",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 10031,
-     "prevMonth": 10500,
-     "yearAgo": 4813
+     "month": "2026-11",
+     "price": 13500,
+     "prevMonth": 10031,
+     "yearAgo": 6000
     },
     {
      "commodity": "Salt (iodised)",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 9406,
-     "prevMonth": 7750,
-     "yearAgo": 6713
+     "month": "2026-11",
+     "price": 10000,
+     "prevMonth": 9406,
+     "yearAgo": 4875
     },
     {
      "commodity": "Sorghum",
      "unit": "3 KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 14625,
-     "prevMonth": 10188,
-     "yearAgo": 6000
+     "month": "2026-11",
+     "price": 10666.5,
+     "prevMonth": 14625,
+     "yearAgo": 4938
     },
     {
      "commodity": "Sugar",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 8969,
-     "prevMonth": 7594,
-     "yearAgo": 3500
+     "month": "2026-11",
+     "price": 9833.33,
+     "prevMonth": 8969,
+     "yearAgo": 3225
     },
     {
      "commodity": "Tomatoes (dried)",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 33975,
-     "prevMonth": 20563,
-     "yearAgo": 8250
+     "month": "2026-11",
+     "price": 35225,
+     "prevMonth": 33975,
+     "yearAgo": 6250
     },
     {
      "commodity": "Wheat flour",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 7125,
-     "prevMonth": 5500,
-     "yearAgo": 2625
+     "month": "2026-11",
+     "price": 9666.67,
+     "prevMonth": 7125,
+     "yearAgo": 2550
     }
    ],
-   "latest": "2026-10"
+   "latest": "2026-11"
   },
   {
    "market": "Dongola",
@@ -246,112 +219,112 @@
      "commodity": "Beans (fava, egyptian)",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 14938,
-     "prevMonth": 13688,
-     "yearAgo": 4900
+     "month": "2026-11",
+     "price": 15416.67,
+     "prevMonth": 14938,
+     "yearAgo": 5175
     },
     {
      "commodity": "Meat (beef)",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 46250,
-     "prevMonth": 45000,
-     "yearAgo": 23000
+     "month": "2026-11",
+     "price": 53833.33,
+     "prevMonth": 46250,
+     "yearAgo": 23125
     },
     {
      "commodity": "Meat (goat)",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 67813,
-     "prevMonth": 60625,
-     "yearAgo": 29000
+     "month": "2026-11",
+     "price": 65833.33,
+     "prevMonth": 67813,
+     "yearAgo": 30875
     },
     {
      "commodity": "Milk (powder)",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 57500,
-     "prevMonth": 45063,
-     "yearAgo": 20000
+     "month": "2026-11",
+     "price": 61000,
+     "prevMonth": 57500,
+     "yearAgo": 20376
     },
     {
      "commodity": "Millet",
      "unit": "3.5 KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 23313,
-     "prevMonth": 24281,
-     "yearAgo": 8000
+     "month": "2026-11",
+     "price": 44083.33,
+     "prevMonth": 23313,
+     "yearAgo": 9000
     },
     {
      "commodity": "Oil (vegetable)",
      "unit": "L",
      "type": "retail",
-     "month": "2026-10",
-     "price": 19500,
-     "prevMonth": 28563,
-     "yearAgo": 11500
+     "month": "2026-11",
+     "price": 23666.67,
+     "prevMonth": 19500,
+     "yearAgo": 8813
     },
     {
      "commodity": "Onions",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 2681,
-     "prevMonth": 2100,
-     "yearAgo": 1350
+     "month": "2026-11",
+     "price": 4166.67,
+     "prevMonth": 2681,
+     "yearAgo": 1450
     },
     {
      "commodity": "Salt (iodised)",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 3281,
-     "prevMonth": 2400,
-     "yearAgo": 1100
+     "month": "2026-11",
+     "price": 3083.33,
+     "prevMonth": 3281,
+     "yearAgo": 950
     },
     {
      "commodity": "Sorghum",
      "unit": "3 KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 22563,
-     "prevMonth": 12917,
-     "yearAgo": 9000
+     "month": "2026-11",
+     "price": 41458.33,
+     "prevMonth": 22563,
+     "yearAgo": 5000
     },
     {
      "commodity": "Sugar",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 8925,
-     "prevMonth": 7575,
-     "yearAgo": 3375
+     "month": "2026-11",
+     "price": 10083.33,
+     "prevMonth": 8925,
+     "yearAgo": 3425
     },
     {
      "commodity": "Tomatoes (dried)",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 15000,
-     "prevMonth": 19375,
-     "yearAgo": 8250
+     "month": "2026-11",
+     "price": 20250,
+     "prevMonth": 15000,
+     "yearAgo": 9188
     },
     {
      "commodity": "Wheat flour",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 6394,
-     "prevMonth": 4463,
+     "month": "2026-11",
+     "price": 7647.22,
+     "prevMonth": 6394,
      "yearAgo": 1900
     }
    ],
-   "latest": "2026-10"
+   "latest": "2026-11"
   },
   {
    "market": "Ed Damer",
@@ -363,108 +336,99 @@
      "commodity": "Beans (fava, egyptian)",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-01",
-     "price": 8000,
-     "prevMonth": 7875,
-     "yearAgo": 4179
+     "month": "2026-11",
+     "price": 12625,
+     "yearAgo": 4375
     },
     {
      "commodity": "Meat (beef)",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-01",
-     "price": 26000,
-     "prevMonth": 26000,
-     "yearAgo": 16250
+     "month": "2026-11",
+     "price": 56250,
+     "yearAgo": 28000
     },
     {
      "commodity": "Meat (goat)",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-01",
-     "price": 40250,
-     "prevMonth": 42500,
-     "yearAgo": 26500
+     "month": "2026-11",
+     "price": 80625,
+     "yearAgo": 40000
     },
     {
      "commodity": "Milk (powder)",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-01",
-     "price": 24750,
-     "prevMonth": 23625,
-     "yearAgo": 17250
+     "month": "2026-11",
+     "price": 63250,
+     "yearAgo": 23500
     },
     {
      "commodity": "Millet",
      "unit": "3.5 KG",
      "type": "retail",
-     "month": "2026-01",
-     "price": 8250,
-     "prevMonth": 8000
+     "month": "2026-11",
+     "price": 33812.5,
+     "yearAgo": 5917
     },
     {
      "commodity": "Oil (vegetable)",
      "unit": "L",
      "type": "retail",
-     "month": "2026-01",
-     "price": 8000,
-     "prevMonth": 8438,
-     "yearAgo": 5750
+     "month": "2026-11",
+     "price": 48000,
+     "yearAgo": 7750
     },
     {
      "commodity": "Onions",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-01",
-     "price": 795,
-     "prevMonth": 2000,
-     "yearAgo": 875
+     "month": "2026-11",
+     "price": 12083.33,
+     "yearAgo": 2500
     },
     {
      "commodity": "Salt (iodised)",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-01",
-     "price": 2000,
-     "prevMonth": 2000,
-     "yearAgo": 1000
+     "month": "2026-11",
+     "price": 1500,
+     "yearAgo": 2000
     },
     {
      "commodity": "Sorghum",
      "unit": "3 KG",
      "type": "retail",
-     "month": "2026-01",
-     "price": 4875,
-     "prevMonth": 4000
+     "month": "2026-11",
+     "price": 37062.5,
+     "yearAgo": 5000
     },
     {
      "commodity": "Sugar",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-01",
-     "price": 3000,
-     "prevMonth": 3000,
-     "yearAgo": 3350
+     "month": "2026-11",
+     "price": 9500,
+     "yearAgo": 3000
     },
     {
      "commodity": "Tomatoes (dried)",
      "unit": "KG",
      "type": "retail",
-     "month": "2025-12",
-     "price": 7500
+     "month": "2026-11",
+     "price": 37800
     },
     {
      "commodity": "Wheat flour",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-01",
-     "price": 2250,
-     "prevMonth": 2563,
-     "yearAgo": 2250
+     "month": "2026-11",
+     "price": 12125,
+     "yearAgo": 2500
     }
    ],
-   "latest": "2026-01"
+   "latest": "2026-11"
   },
   {
    "market": "Eddein",
@@ -476,109 +440,120 @@
      "commodity": "Beans (fava, egyptian)",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 14000,
-     "prevMonth": 10000
+     "month": "2026-11",
+     "price": 20000,
+     "prevMonth": 14000,
+     "yearAgo": 7000
     },
     {
      "commodity": "Meat (beef)",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 8500,
-     "prevMonth": 11000
+     "month": "2026-11",
+     "price": 11666.67,
+     "prevMonth": 8500,
+     "yearAgo": 7500
     },
     {
      "commodity": "Meat (goat)",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 14500,
-     "prevMonth": 14500
+     "month": "2026-11",
+     "price": 19333.33,
+     "prevMonth": 14500,
+     "yearAgo": 9750
     },
     {
      "commodity": "Milk (powder)",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 55000,
-     "prevMonth": 50000
+     "month": "2026-11",
+     "price": 60000,
+     "prevMonth": 55000,
+     "yearAgo": 28375
     },
     {
      "commodity": "Millet",
      "unit": "3.5 KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 16000,
-     "prevMonth": 17250,
+     "month": "2026-11",
+     "price": 22000,
+     "prevMonth": 16000,
      "yearAgo": 4000
     },
     {
      "commodity": "Oil (vegetable)",
      "unit": "L",
      "type": "retail",
-     "month": "2026-10",
-     "price": 16000,
-     "prevMonth": 14000
+     "month": "2026-11",
+     "price": 32500,
+     "prevMonth": 16000,
+     "yearAgo": 5250
     },
     {
      "commodity": "Onions",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 3000,
-     "prevMonth": 3875
+     "month": "2026-11",
+     "price": 3500,
+     "prevMonth": 3000,
+     "yearAgo": 3600
     },
     {
      "commodity": "Salt (iodised)",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 9000,
-     "prevMonth": 8000
+     "month": "2026-11",
+     "price": 16333.33,
+     "prevMonth": 9000,
+     "yearAgo": 5250
     },
     {
      "commodity": "Sorghum",
      "unit": "3 KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 9688,
-     "prevMonth": 12500,
-     "yearAgo": 2406
+     "month": "2026-11",
+     "price": 18000,
+     "prevMonth": 9688,
+     "yearAgo": 3000
     },
     {
      "commodity": "Sorghum (food aid)",
      "unit": "3 KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 8875
+     "month": "2026-11",
+     "price": 17666.67,
+     "prevMonth": 8875
     },
     {
      "commodity": "Sugar",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 7500,
-     "prevMonth": 7188
+     "month": "2026-11",
+     "price": 8000,
+     "prevMonth": 7500,
+     "yearAgo": 4325
     },
     {
      "commodity": "Tomatoes (dried)",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 14000,
-     "prevMonth": 7000
+     "month": "2026-11",
+     "price": 15583.33,
+     "prevMonth": 14000,
+     "yearAgo": 7000
     },
     {
      "commodity": "Wheat flour",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 8000,
-     "prevMonth": 7656
+     "month": "2026-11",
+     "price": 8750,
+     "prevMonth": 8000,
+     "yearAgo": 3313
     }
    ],
-   "latest": "2026-10"
+   "latest": "2026-11"
   },
   {
    "market": "El Fula",
@@ -590,110 +565,100 @@
      "commodity": "Beans (fava, egyptian)",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-05",
-     "price": 13750,
-     "prevMonth": 12000,
-     "yearAgo": 10500
+     "month": "2026-11",
+     "price": 24250,
+     "yearAgo": 10750
     },
     {
      "commodity": "Meat (beef)",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-05",
-     "price": 19500,
-     "prevMonth": 18000,
-     "yearAgo": 10700
+     "month": "2026-11",
+     "price": 23750,
+     "yearAgo": 9250
     },
     {
      "commodity": "Meat (goat)",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-05",
-     "price": 23750,
-     "prevMonth": 20000,
-     "yearAgo": 14500
+     "month": "2026-11",
+     "price": 30000,
+     "yearAgo": 11750
     },
     {
      "commodity": "Milk (powder)",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-05",
-     "price": 32125,
-     "prevMonth": 29167,
-     "yearAgo": 27375
+     "month": "2026-11",
+     "price": 63750,
+     "yearAgo": 16500
     },
     {
      "commodity": "Millet",
      "unit": "3.5 KG",
      "type": "retail",
-     "month": "2026-07",
-     "price": 15375,
-     "yearAgo": 5412.67
+     "month": "2026-11",
+     "price": 33750,
+     "yearAgo": 5175
     },
     {
      "commodity": "Oil (vegetable)",
      "unit": "L",
      "type": "retail",
-     "month": "2026-05",
-     "price": 6000,
-     "prevMonth": 6000,
-     "yearAgo": 4250
+     "month": "2026-11",
+     "price": 24750,
+     "yearAgo": 3363
     },
     {
      "commodity": "Onions",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-05",
-     "price": 3900,
-     "prevMonth": 4417,
-     "yearAgo": 3550
+     "month": "2026-11",
+     "price": 8812.5,
+     "yearAgo": 4313
     },
     {
      "commodity": "Salt (iodised)",
      "unit": "KG",
      "type": "retail",
-     "month": "2025-12",
-     "price": 3000,
-     "prevMonth": 3500,
-     "yearAgo": 2657
+     "month": "2026-11",
+     "price": 6000,
+     "yearAgo": 3500
     },
     {
      "commodity": "Sorghum",
      "unit": "3 KG",
      "type": "retail",
-     "month": "2026-07",
-     "price": 11125,
-     "yearAgo": 3075
+     "month": "2026-11",
+     "price": 28000,
+     "yearAgo": 3138
     },
     {
      "commodity": "Sugar",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-05",
-     "price": 6500,
-     "prevMonth": 6500,
-     "yearAgo": 6800
+     "month": "2026-11",
+     "price": 12500,
+     "yearAgo": 4425
     },
     {
      "commodity": "Tomatoes (dried)",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-05",
-     "price": 8750,
-     "prevMonth": 7333,
-     "yearAgo": 4500
+     "month": "2026-11",
+     "price": 24000,
+     "yearAgo": 7021
     },
     {
      "commodity": "Wheat flour",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-05",
-     "price": 5500,
-     "prevMonth": 6000,
-     "yearAgo": 3000
+     "month": "2026-11",
+     "price": 11250,
+     "yearAgo": 3800
     }
    ],
-   "latest": "2026-07"
+   "latest": "2026-11"
   },
   {
    "market": "El Gedarif",
@@ -741,9 +706,8 @@
      "commodity": "Millet",
      "unit": "3.5 KG",
      "type": "retail",
-     "month": "2026-09",
-     "price": 10000,
-     "yearAgo": 4563
+     "month": "2026-11",
+     "price": 45750
     },
     {
      "commodity": "Oil (vegetable)",
@@ -808,7 +772,7 @@
      "yearAgo": 2575
     }
    ],
-   "latest": "2026-09"
+   "latest": "2026-11"
   },
   {
    "market": "El Geneina",
@@ -820,121 +784,121 @@
      "commodity": "Beans (fava, egyptian)",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 9250,
-     "prevMonth": 9188,
-     "yearAgo": 10000
+     "month": "2026-11",
+     "price": 10500,
+     "prevMonth": 9250,
+     "yearAgo": 9250
     },
     {
      "commodity": "Meat (beef)",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 18875,
-     "prevMonth": 22438,
-     "yearAgo": 11000
+     "month": "2026-11",
+     "price": 17125,
+     "prevMonth": 18875,
+     "yearAgo": 10250
     },
     {
      "commodity": "Meat (goat)",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 24375,
-     "prevMonth": 26750,
-     "yearAgo": 13750
+     "month": "2026-11",
+     "price": 23500,
+     "prevMonth": 24375,
+     "yearAgo": 13000
     },
     {
      "commodity": "Milk (powder)",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 31938,
-     "prevMonth": 28313,
-     "yearAgo": 18375
+     "month": "2026-11",
+     "price": 35750,
+     "prevMonth": 31938,
+     "yearAgo": 18750
     },
     {
      "commodity": "Millet",
      "unit": "3.5 KG",
      "type": "retail",
-     "month": "2026-10",
+     "month": "2026-11",
      "price": 13650,
-     "prevMonth": 14000,
-     "yearAgo": 4060
+     "prevMonth": 13650,
+     "yearAgo": 4631
     },
     {
      "commodity": "Oil (vegetable)",
      "unit": "L",
      "type": "retail",
-     "month": "2026-10",
-     "price": 15563,
-     "prevMonth": 16000,
-     "yearAgo": 6688
+     "month": "2026-11",
+     "price": 22125,
+     "prevMonth": 15563,
+     "yearAgo": 4750
     },
     {
      "commodity": "Onions",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 3125,
-     "prevMonth": 4700,
-     "yearAgo": 2875
+     "month": "2026-11",
+     "price": 4156.25,
+     "prevMonth": 3125,
+     "yearAgo": 2613
     },
     {
      "commodity": "Salt (iodised)",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 15313,
-     "prevMonth": 15063,
-     "yearAgo": 5000
+     "month": "2026-11",
+     "price": 15187.5,
+     "prevMonth": 15313,
+     "yearAgo": 5125
     },
     {
      "commodity": "Sorghum",
      "unit": "3 KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 10333,
-     "prevMonth": 10334,
-     "yearAgo": 2666
+     "month": "2026-11",
+     "price": 11666.5,
+     "prevMonth": 10333,
+     "yearAgo": 3281
     },
     {
      "commodity": "Sorghum (food aid)",
      "unit": "3 KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 10333,
-     "prevMonth": 10334,
-     "yearAgo": 2767
+     "month": "2026-11",
+     "price": 11666.5,
+     "prevMonth": 10333,
+     "yearAgo": 2975
     },
     {
      "commodity": "Sugar",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 6000,
+     "month": "2026-11",
+     "price": 6875,
      "prevMonth": 6000,
-     "yearAgo": 4163
+     "yearAgo": 4850
     },
     {
      "commodity": "Tomatoes (dried)",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 19688,
-     "prevMonth": 8125,
-     "yearAgo": 5000
+     "month": "2026-11",
+     "price": 34875,
+     "prevMonth": 19688,
+     "yearAgo": 5750
     },
     {
      "commodity": "Wheat flour",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 6688,
-     "prevMonth": 6563,
-     "yearAgo": 3313
+     "month": "2026-11",
+     "price": 7000,
+     "prevMonth": 6688,
+     "yearAgo": 3075
     }
    ],
-   "latest": "2026-10"
+   "latest": "2026-11"
   },
   {
    "market": "El Obeid",
@@ -946,121 +910,121 @@
      "commodity": "Beans (fava, egyptian)",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 15000,
-     "prevMonth": 14250,
-     "yearAgo": 7500
+     "month": "2026-11",
+     "price": 17562.5,
+     "prevMonth": 15000,
+     "yearAgo": 7125
     },
     {
      "commodity": "Meat (beef)",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 37625,
-     "prevMonth": 39250,
+     "month": "2026-11",
+     "price": 37000,
+     "prevMonth": 37625,
      "yearAgo": 20250
     },
     {
      "commodity": "Meat (goat)",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 51563,
-     "prevMonth": 53750,
-     "yearAgo": 25125
+     "month": "2026-11",
+     "price": 50062.5,
+     "prevMonth": 51563,
+     "yearAgo": 26313
     },
     {
      "commodity": "Milk (powder)",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 59375,
-     "prevMonth": 40000,
-     "yearAgo": 28125
+     "month": "2026-11",
+     "price": 67687.5,
+     "prevMonth": 59375,
+     "yearAgo": 25500
     },
     {
      "commodity": "Millet",
      "unit": "3.5 KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 27250,
-     "prevMonth": 17375,
-     "yearAgo": 4813
+     "month": "2026-11",
+     "price": 42125,
+     "prevMonth": 27250,
+     "yearAgo": 4738
     },
     {
      "commodity": "Oil (vegetable)",
      "unit": "L",
      "type": "retail",
-     "month": "2026-10",
-     "price": 28250,
-     "prevMonth": 24375,
-     "yearAgo": 8950
+     "month": "2026-11",
+     "price": 35000,
+     "prevMonth": 28250,
+     "yearAgo": 9625
     },
     {
      "commodity": "Onions",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 4291,
-     "prevMonth": 2749,
-     "yearAgo": 2625
+     "month": "2026-11",
+     "price": 7933.06,
+     "prevMonth": 4291,
+     "yearAgo": 3000
     },
     {
      "commodity": "Salt (iodised)",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 3900,
-     "prevMonth": 3938,
-     "yearAgo": 2438
+     "month": "2026-11",
+     "price": 4225,
+     "prevMonth": 3900,
+     "yearAgo": 1875
     },
     {
      "commodity": "Sorghum",
      "unit": "3 KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 17125,
-     "prevMonth": 11063,
-     "yearAgo": 3781
+     "month": "2026-11",
+     "price": 31750,
+     "prevMonth": 17125,
+     "yearAgo": 3619
     },
     {
      "commodity": "Sorghum (food aid)",
      "unit": "3 KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 12625,
-     "prevMonth": 7563,
-     "yearAgo": 3688
+     "month": "2026-11",
+     "price": 22562.5,
+     "prevMonth": 12625,
+     "yearAgo": 3406
     },
     {
      "commodity": "Sugar",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 8563,
-     "prevMonth": 8000,
-     "yearAgo": 3681
+     "month": "2026-11",
+     "price": 10937.5,
+     "prevMonth": 8563,
+     "yearAgo": 3494
     },
     {
      "commodity": "Tomatoes (dried)",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 23750,
-     "prevMonth": 19781,
-     "yearAgo": 13500
+     "month": "2026-11",
+     "price": 30687.5,
+     "prevMonth": 23750,
+     "yearAgo": 16141
     },
     {
      "commodity": "Wheat flour",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 6781,
-     "prevMonth": 5531,
-     "yearAgo": 2425
+     "month": "2026-11",
+     "price": 10062.5,
+     "prevMonth": 6781,
+     "yearAgo": 2475
     }
    ],
-   "latest": "2026-10"
+   "latest": "2026-11"
   },
   {
    "market": "Kadugli",
@@ -1188,112 +1152,112 @@
      "commodity": "Beans (fava, egyptian)",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 15175,
-     "prevMonth": 11688,
+     "month": "2026-11",
+     "price": 18291.67,
+     "prevMonth": 15175,
      "yearAgo": 5000
     },
     {
      "commodity": "Meat (beef)",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 48550,
-     "prevMonth": 47250,
+     "month": "2026-11",
+     "price": 44000,
+     "prevMonth": 48550,
      "yearAgo": 28000
     },
     {
      "commodity": "Meat (goat)",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 57250,
-     "prevMonth": 63063,
-     "yearAgo": 36000
+     "month": "2026-11",
+     "price": 52083.33,
+     "prevMonth": 57250,
+     "yearAgo": 35500
     },
     {
      "commodity": "Milk (powder)",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 61325,
-     "prevMonth": 57500,
+     "month": "2026-11",
+     "price": 66500,
+     "prevMonth": 61325,
      "yearAgo": 26000
     },
     {
      "commodity": "Millet",
      "unit": "3.5 KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 28208,
-     "prevMonth": 15000,
-     "yearAgo": 6750
+     "month": "2026-11",
+     "price": 38250,
+     "prevMonth": 28208,
+     "yearAgo": 6375
     },
     {
      "commodity": "Oil (vegetable)",
      "unit": "L",
      "type": "retail",
-     "month": "2026-10",
-     "price": 31650,
-     "prevMonth": 16094,
+     "month": "2026-11",
+     "price": 29666.67,
+     "prevMonth": 31650,
      "yearAgo": 15000
     },
     {
      "commodity": "Onions",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 5600,
-     "prevMonth": 2625,
+     "month": "2026-11",
+     "price": 6416.67,
+     "prevMonth": 5600,
      "yearAgo": 4000
     },
     {
      "commodity": "Salt (iodised)",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 1875,
-     "prevMonth": 1650,
+     "month": "2026-11",
+     "price": 2000,
+     "prevMonth": 1875,
      "yearAgo": 1000
     },
     {
      "commodity": "Sorghum",
      "unit": "3 KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 25333,
-     "prevMonth": 10000,
-     "yearAgo": 3500
+     "month": "2026-11",
+     "price": 36416.67,
+     "prevMonth": 25333,
+     "yearAgo": 3375
     },
     {
      "commodity": "Sugar",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 8800,
-     "prevMonth": 8031,
+     "month": "2026-11",
+     "price": 10000,
+     "prevMonth": 8800,
      "yearAgo": 3300
     },
     {
      "commodity": "Tomatoes (dried)",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 18650,
-     "prevMonth": 13000,
+     "month": "2026-11",
+     "price": 27500,
+     "prevMonth": 18650,
      "yearAgo": 10000
     },
     {
      "commodity": "Wheat flour",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 9975,
-     "prevMonth": 4644,
-     "yearAgo": 2500
+     "month": "2026-11",
+     "price": 10916.67,
+     "prevMonth": 9975,
+     "yearAgo": 2488
     }
    ],
-   "latest": "2026-10"
+   "latest": "2026-11"
   },
   {
    "market": "Khartoum",
@@ -1305,82 +1269,82 @@
      "commodity": "Beans (fava, egyptian)",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 7656,
-     "prevMonth": 6719,
-     "yearAgo": 2542
+     "month": "2026-11",
+     "price": 15062.5,
+     "prevMonth": 7656,
+     "yearAgo": 2625
     },
     {
      "commodity": "Meat (beef)",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 38125,
-     "prevMonth": 42125,
-     "yearAgo": 23333
+     "month": "2026-11",
+     "price": 40750,
+     "prevMonth": 38125,
+     "yearAgo": 22500
     },
     {
      "commodity": "Meat (goat)",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 50000,
-     "prevMonth": 53750,
-     "yearAgo": 29167
+     "month": "2026-11",
+     "price": 48500,
+     "prevMonth": 50000,
+     "yearAgo": 29250
     },
     {
      "commodity": "Milk (powder)",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 60125,
-     "prevMonth": 50938,
-     "yearAgo": 14583
+     "month": "2026-11",
+     "price": 69375,
+     "prevMonth": 60125,
+     "yearAgo": 14125
     },
     {
      "commodity": "Millet",
      "unit": "3.5 KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 14250,
-     "prevMonth": 11250,
-     "yearAgo": 7844
+     "month": "2026-11",
+     "price": 26500,
+     "prevMonth": 14250,
+     "yearAgo": 7813
     },
     {
      "commodity": "Oil (vegetable)",
      "unit": "L",
      "type": "retail",
-     "month": "2026-10",
-     "price": 27375,
-     "prevMonth": 23219,
-     "yearAgo": 10792
+     "month": "2026-11",
+     "price": 41062.5,
+     "prevMonth": 27375,
+     "yearAgo": 10500
     },
     {
      "commodity": "Onions",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 2500,
-     "prevMonth": 1719,
-     "yearAgo": 1708
+     "month": "2026-11",
+     "price": 5968.75,
+     "prevMonth": 2500,
+     "yearAgo": 1625
     },
     {
      "commodity": "Salt (iodised)",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 1531,
-     "prevMonth": 1313,
-     "yearAgo": 917
+     "month": "2026-11",
+     "price": 1843.75,
+     "prevMonth": 1531,
+     "yearAgo": 981
     },
     {
      "commodity": "Sorghum",
      "unit": "3 KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 10500,
-     "prevMonth": 7625,
-     "yearAgo": 9000
+     "month": "2026-11",
+     "price": 21250,
+     "prevMonth": 10500,
+     "yearAgo": 5000
     },
     {
      "commodity": "Sorghum (food aid)",
@@ -1393,31 +1357,31 @@
      "commodity": "Sugar",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 7438,
-     "prevMonth": 7375,
-     "yearAgo": 3142
+     "month": "2026-11",
+     "price": 9000,
+     "prevMonth": 7438,
+     "yearAgo": 3250
     },
     {
      "commodity": "Tomatoes (dried)",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 23250,
-     "prevMonth": 24125,
-     "yearAgo": 9167
+     "month": "2026-11",
+     "price": 33937.5,
+     "prevMonth": 23250,
+     "yearAgo": 8875
     },
     {
      "commodity": "Wheat flour",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 6375,
-     "prevMonth": 4469,
-     "yearAgo": 4092
+     "month": "2026-11",
+     "price": 9468.75,
+     "prevMonth": 6375,
+     "yearAgo": 2350
     }
    ],
-   "latest": "2026-10"
+   "latest": "2026-11"
   },
   {
    "market": "Kosti",
@@ -1429,82 +1393,82 @@
      "commodity": "Beans (fava, egyptian)",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 17000,
-     "prevMonth": 12875,
-     "yearAgo": 5250
+     "month": "2026-11",
+     "price": 18750,
+     "prevMonth": 17000,
+     "yearAgo": 6250
     },
     {
      "commodity": "Meat (beef)",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 41500,
-     "prevMonth": 38563,
-     "yearAgo": 20000
+     "month": "2026-11",
+     "price": 42500,
+     "prevMonth": 41500,
+     "yearAgo": 24000
     },
     {
      "commodity": "Meat (goat)",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 60313,
-     "prevMonth": 55938,
-     "yearAgo": 28000
+     "month": "2026-11",
+     "price": 64000,
+     "prevMonth": 60313,
+     "yearAgo": 30000
     },
     {
      "commodity": "Milk (powder)",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 62813,
-     "prevMonth": 56875,
-     "yearAgo": 29250
+     "month": "2026-11",
+     "price": 76250,
+     "prevMonth": 62813,
+     "yearAgo": 29000
     },
     {
      "commodity": "Millet",
      "unit": "3.5 KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 24667,
-     "prevMonth": 17000,
-     "yearAgo": 5500
+     "month": "2026-11",
+     "price": 45000,
+     "prevMonth": 24667,
+     "yearAgo": 5656
     },
     {
      "commodity": "Oil (vegetable)",
      "unit": "L",
      "type": "retail",
-     "month": "2026-10",
-     "price": 29625,
-     "prevMonth": 23125,
-     "yearAgo": 8125
+     "month": "2026-11",
+     "price": 36000,
+     "prevMonth": 29625,
+     "yearAgo": 9625
     },
     {
      "commodity": "Onions",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 5100,
-     "prevMonth": 8625,
-     "yearAgo": 2750
+     "month": "2026-11",
+     "price": 11250,
+     "prevMonth": 5100,
+     "yearAgo": 3125
     },
     {
      "commodity": "Salt (iodised)",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 2000,
-     "prevMonth": 1406,
+     "month": "2026-11",
+     "price": 2437.5,
+     "prevMonth": 2000,
      "yearAgo": 1725
     },
     {
      "commodity": "Sorghum",
      "unit": "3 KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 17625,
-     "prevMonth": 10938,
-     "yearAgo": 3031
+     "month": "2026-11",
+     "price": 33500,
+     "prevMonth": 17625,
+     "yearAgo": 3000
     },
     {
      "commodity": "Sorghum (food aid)",
@@ -1517,31 +1481,31 @@
      "commodity": "Sugar",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 8344,
-     "prevMonth": 8125,
+     "month": "2026-11",
+     "price": 9500,
+     "prevMonth": 8344,
      "yearAgo": 3500
     },
     {
      "commodity": "Tomatoes (dried)",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 25688,
-     "prevMonth": 20375,
-     "yearAgo": 17250
+     "month": "2026-11",
+     "price": 25000,
+     "prevMonth": 25688,
+     "yearAgo": 15500
     },
     {
      "commodity": "Wheat flour",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 8269,
-     "prevMonth": 5375,
-     "yearAgo": 2275
+     "month": "2026-11",
+     "price": 10500,
+     "prevMonth": 8269,
+     "yearAgo": 2425
     }
    ],
-   "latest": "2026-10"
+   "latest": "2026-11"
   },
   {
    "market": "Nyala El Kabeer",
@@ -1678,37 +1642,37 @@
      "commodity": "Beans (fava, egyptian)",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 13688,
-     "prevMonth": 13625,
-     "yearAgo": 7500
+     "month": "2026-11",
+     "price": 13375,
+     "prevMonth": 13688,
+     "yearAgo": 8000
     },
     {
      "commodity": "Meat (beef)",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 39000,
-     "prevMonth": 40000,
+     "month": "2026-11",
+     "price": 42875,
+     "prevMonth": 39000,
      "yearAgo": 26000
     },
     {
      "commodity": "Meat (goat)",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 62563,
-     "prevMonth": 62813,
-     "yearAgo": 33250
+     "month": "2026-11",
+     "price": 69000,
+     "prevMonth": 62563,
+     "yearAgo": 36000
     },
     {
      "commodity": "Milk (powder)",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 65625,
-     "prevMonth": 43938,
-     "yearAgo": 26000
+     "month": "2026-11",
+     "price": 74375,
+     "prevMonth": 65625,
+     "yearAgo": 25000
     },
     {
      "commodity": "Millet",
@@ -1723,67 +1687,67 @@
      "commodity": "Oil (vegetable)",
      "unit": "L",
      "type": "retail",
-     "month": "2026-10",
-     "price": 34281,
-     "prevMonth": 28750,
-     "yearAgo": 10625
+     "month": "2026-11",
+     "price": 43187.5,
+     "prevMonth": 34281,
+     "yearAgo": 11875
     },
     {
      "commodity": "Onions",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 5188,
-     "prevMonth": 3625,
-     "yearAgo": 3000
+     "month": "2026-11",
+     "price": 7531.25,
+     "prevMonth": 5188,
+     "yearAgo": 3500
     },
     {
      "commodity": "Salt (iodised)",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 6750,
-     "prevMonth": 2875,
+     "month": "2026-11",
+     "price": 7812.5,
+     "prevMonth": 6750,
      "yearAgo": 1000
     },
     {
      "commodity": "Sorghum",
      "unit": "3 KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 22811,
-     "prevMonth": 13606,
-     "yearAgo": 3547
+     "month": "2026-11",
+     "price": 25968.75,
+     "prevMonth": 22811,
+     "yearAgo": 3600
     },
     {
      "commodity": "Sugar",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 8625,
-     "prevMonth": 7250,
-     "yearAgo": 3500
+     "month": "2026-11",
+     "price": 10500,
+     "prevMonth": 8625,
+     "yearAgo": 3375
     },
     {
      "commodity": "Tomatoes (dried)",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 33063,
-     "prevMonth": 23250,
-     "yearAgo": 11250
+     "month": "2026-11",
+     "price": 36218.75,
+     "prevMonth": 33063,
+     "yearAgo": 10000
     },
     {
      "commodity": "Wheat flour",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 6813,
-     "prevMonth": 5750,
-     "yearAgo": 2500
+     "month": "2026-11",
+     "price": 8562.5,
+     "prevMonth": 6813,
+     "yearAgo": 2425
     }
    ],
-   "latest": "2026-10"
+   "latest": "2026-11"
   },
   {
    "market": "Singa",
@@ -1795,82 +1759,82 @@
      "commodity": "Beans (fava, egyptian)",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 15000,
-     "prevMonth": 11500,
-     "yearAgo": 6000
+     "month": "2026-11",
+     "price": 19500,
+     "prevMonth": 15000,
+     "yearAgo": 5500
     },
     {
      "commodity": "Meat (beef)",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 42250,
-     "prevMonth": 40313,
-     "yearAgo": 24000
+     "month": "2026-11",
+     "price": 43125,
+     "prevMonth": 42250,
+     "yearAgo": 28000
     },
     {
      "commodity": "Meat (goat)",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 75125,
-     "prevMonth": 68875,
+     "month": "2026-11",
+     "price": 87500,
+     "prevMonth": 75125,
      "yearAgo": 30000
     },
     {
      "commodity": "Milk (powder)",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 46250,
-     "prevMonth": 28333,
-     "yearAgo": 18000
+     "month": "2026-11",
+     "price": 60312.5,
+     "prevMonth": 46250,
+     "yearAgo": 25500
     },
     {
      "commodity": "Millet",
      "unit": "3.5 KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 32875,
-     "prevMonth": 21988,
-     "yearAgo": 9750
+     "month": "2026-11",
+     "price": 54125,
+     "prevMonth": 32875,
+     "yearAgo": 6000
     },
     {
      "commodity": "Oil (vegetable)",
      "unit": "L",
      "type": "retail",
-     "month": "2026-10",
-     "price": 23000,
-     "prevMonth": 18375,
-     "yearAgo": 7625
+     "month": "2026-11",
+     "price": 26000,
+     "prevMonth": 23000,
+     "yearAgo": 10000
     },
     {
      "commodity": "Onions",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 6188,
-     "prevMonth": 3875,
-     "yearAgo": 4250
+     "month": "2026-11",
+     "price": 11625,
+     "prevMonth": 6188,
+     "yearAgo": 2000
     },
     {
      "commodity": "Salt (iodised)",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 2000,
-     "prevMonth": 1625,
-     "yearAgo": 2000
+     "month": "2026-11",
+     "price": 2625,
+     "prevMonth": 2000,
+     "yearAgo": 1000
     },
     {
      "commodity": "Sorghum",
      "unit": "3 KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 17000,
-     "prevMonth": 8950,
-     "yearAgo": 4269
+     "month": "2026-11",
+     "price": 22250,
+     "prevMonth": 17000,
+     "yearAgo": 3000
     },
     {
      "commodity": "Sorghum (food aid)",
@@ -1883,31 +1847,30 @@
      "commodity": "Sugar",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 8594,
-     "prevMonth": 7506,
-     "yearAgo": 3650
+     "month": "2026-11",
+     "price": 9687.5,
+     "prevMonth": 8594,
+     "yearAgo": 3000
     },
     {
      "commodity": "Tomatoes (dried)",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 25000,
-     "prevMonth": 12500,
-     "yearAgo": 9000
+     "month": "2026-11",
+     "price": 20000,
+     "prevMonth": 25000
     },
     {
      "commodity": "Wheat flour",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 6875,
-     "prevMonth": 4875,
+     "month": "2026-11",
+     "price": 9937.5,
+     "prevMonth": 6875,
      "yearAgo": 2500
     }
    ],
-   "latest": "2026-10"
+   "latest": "2026-11"
   },
   {
    "market": "Tawila",
@@ -2022,103 +1985,110 @@
      "commodity": "Beans (fava, egyptian)",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 16100,
-     "prevMonth": 11991
+     "month": "2026-11",
+     "price": 16562.5,
+     "prevMonth": 16100,
+     "yearAgo": 5000
     },
     {
      "commodity": "Meat (beef)",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 52875,
-     "prevMonth": 48063
+     "month": "2026-11",
+     "price": 56562.5,
+     "prevMonth": 52875,
+     "yearAgo": 24000
     },
     {
      "commodity": "Meat (goat)",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 66250,
-     "prevMonth": 59750
+     "month": "2026-11",
+     "price": 67812.5,
+     "prevMonth": 66250,
+     "yearAgo": 36000
     },
     {
      "commodity": "Milk (powder)",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 61000,
-     "prevMonth": 49125
+     "month": "2026-11",
+     "price": 65000,
+     "prevMonth": 61000,
+     "yearAgo": 24750
     },
     {
      "commodity": "Millet",
      "unit": "3.5 KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 27438,
-     "prevMonth": 19375,
-     "yearAgo": 9000
+     "month": "2026-11",
+     "price": 50562.5,
+     "prevMonth": 27438,
+     "yearAgo": 6744
     },
     {
      "commodity": "Oil (vegetable)",
      "unit": "L",
      "type": "retail",
-     "month": "2026-10",
-     "price": 30250,
-     "prevMonth": 27375
+     "month": "2026-11",
+     "price": 33000,
+     "prevMonth": 30250,
+     "yearAgo": 7000
     },
     {
      "commodity": "Onions",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 3338,
-     "prevMonth": 2384
+     "month": "2026-11",
+     "price": 6875,
+     "prevMonth": 3338,
+     "yearAgo": 2300
     },
     {
      "commodity": "Salt (iodised)",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 3750,
-     "prevMonth": 1625
+     "month": "2026-11",
+     "price": 2000,
+     "prevMonth": 3750,
+     "yearAgo": 1213
     },
     {
      "commodity": "Sorghum",
      "unit": "3 KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 23219,
-     "prevMonth": 12719,
-     "yearAgo": 8000
+     "month": "2026-11",
+     "price": 33375,
+     "prevMonth": 23219,
+     "yearAgo": 4294
     },
     {
      "commodity": "Sugar",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 8250,
-     "prevMonth": 7094
+     "month": "2026-11",
+     "price": 10125,
+     "prevMonth": 8250,
+     "yearAgo": 3200
     },
     {
      "commodity": "Tomatoes (dried)",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-07",
-     "price": 24500,
-     "prevMonth": 18875,
-     "yearAgo": 13600
+     "month": "2026-11",
+     "price": 25000
     },
     {
      "commodity": "Wheat flour",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 7500,
-     "prevMonth": 5000
+     "month": "2026-11",
+     "price": 9750,
+     "prevMonth": 7500,
+     "yearAgo": 2313
     }
    ],
-   "latest": "2026-10"
+   "latest": "2026-11"
   },
   {
    "market": "Zalingi",
@@ -2130,82 +2100,82 @@
      "commodity": "Beans (fava, egyptian)",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 9444,
-     "prevMonth": 8675,
-     "yearAgo": 7250
+     "month": "2026-11",
+     "price": 11487.5,
+     "prevMonth": 9444,
+     "yearAgo": 5225
     },
     {
      "commodity": "Meat (beef)",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 15500,
-     "prevMonth": 19938,
-     "yearAgo": 8500
+     "month": "2026-11",
+     "price": 13812.5,
+     "prevMonth": 15500,
+     "yearAgo": 10000
     },
     {
      "commodity": "Meat (goat)",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 23625,
-     "prevMonth": 24938,
-     "yearAgo": 13750
+     "month": "2026-11",
+     "price": 23000,
+     "prevMonth": 23625,
+     "yearAgo": 15000
     },
     {
      "commodity": "Milk (powder)",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 35083,
-     "prevMonth": 30375,
-     "yearAgo": 19500
+     "month": "2026-11",
+     "price": 40500,
+     "prevMonth": 35083,
+     "yearAgo": 18250
     },
     {
      "commodity": "Millet",
      "unit": "3.5 KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 12935,
-     "prevMonth": 10756,
-     "yearAgo": 5525
+     "month": "2026-11",
+     "price": 14543.75,
+     "prevMonth": 12935,
+     "yearAgo": 4425
     },
     {
      "commodity": "Oil (vegetable)",
      "unit": "L",
      "type": "retail",
-     "month": "2026-10",
-     "price": 11344,
-     "prevMonth": 10675,
-     "yearAgo": 5400
+     "month": "2026-11",
+     "price": 18531.25,
+     "prevMonth": 11344,
+     "yearAgo": 6750
     },
     {
      "commodity": "Onions",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 1269,
-     "prevMonth": 1331,
-     "yearAgo": 3150
+     "month": "2026-11",
+     "price": 7575,
+     "prevMonth": 1269,
+     "yearAgo": 2950
     },
     {
      "commodity": "Salt (iodised)",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 6456,
-     "prevMonth": 6163,
-     "yearAgo": 3575
+     "month": "2026-11",
+     "price": 6993.75,
+     "prevMonth": 6456,
+     "yearAgo": 4950
     },
     {
      "commodity": "Sorghum",
      "unit": "3 KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 9625,
-     "prevMonth": 6931,
-     "yearAgo": 2888
+     "month": "2026-11",
+     "price": 11100,
+     "prevMonth": 9625,
+     "yearAgo": 1738
     },
     {
      "commodity": "Sorghum (food aid)",
@@ -2218,31 +2188,31 @@
      "commodity": "Sugar",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 7250,
-     "prevMonth": 7188,
-     "yearAgo": 3750
+     "month": "2026-11",
+     "price": 7543.75,
+     "prevMonth": 7250,
+     "yearAgo": 4000
     },
     {
      "commodity": "Tomatoes (dried)",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 12425,
-     "prevMonth": 12206,
-     "yearAgo": 6000
+     "month": "2026-11",
+     "price": 30500,
+     "prevMonth": 12425,
+     "yearAgo": 4600
     },
     {
      "commodity": "Wheat flour",
      "unit": "KG",
      "type": "retail",
-     "month": "2026-10",
-     "price": 6319,
-     "prevMonth": 5838,
-     "yearAgo": 4875
+     "month": "2026-11",
+     "price": 7168.75,
+     "prevMonth": 6319,
+     "yearAgo": 4000
     }
    ],
-   "latest": "2026-10"
+   "latest": "2026-11"
   }
  ]
 }
