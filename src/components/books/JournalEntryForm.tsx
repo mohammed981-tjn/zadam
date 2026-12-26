@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import EvidenceUpload from "@/components/EvidenceUpload";
 import { useLocale } from "@/components/LocaleProvider";
@@ -19,6 +19,7 @@ import {
   type LineInput,
   type Side,
 } from "@/lib/ledger/journal";
+import { receiptToLines, type ReceiptDraft } from "@/lib/ledger/receiptExtract";
 import type { WriteResult } from "@/lib/ledger/journalWrites";
 import { submitEntry } from "@/app/books/journal/actions";
 import { button, field, ghost } from "@/lib/ui";
@@ -45,6 +46,31 @@ const blankLines = (): LineInput[] => [
   { account: "", side: "D", amount: "" },
   { account: "", side: "C", amount: "" },
 ];
+
+const RECEIPT_MAX_PX = 1200;
+
+async function shrinkReceiptPhoto(file: File): Promise<{ mime: string; data: string }> {
+  const url = URL.createObjectURL(file);
+  try {
+    const img = await new Promise<HTMLImageElement>((resolve, reject) => {
+      const el = new Image();
+      el.onload = () => resolve(el);
+      el.onerror = () => reject(new Error("unreadable image"));
+      el.src = url;
+    });
+    const scale = Math.min(1, RECEIPT_MAX_PX / Math.max(img.width, img.height));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.max(1, Math.round(img.width * scale));
+    canvas.height = Math.max(1, Math.round(img.height * scale));
+    const ctx = canvas.getContext("2d");
+    if (!ctx) throw new Error("no canvas");
+    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+    const dataUrl = canvas.toDataURL("image/jpeg", 0.8);
+    return { mime: "image/jpeg", data: dataUrl.slice(dataUrl.indexOf(",") + 1) };
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
 
 export default function JournalEntryForm({
   bookId,
@@ -79,10 +105,60 @@ export default function JournalEntryForm({
   const [key, setKey] = useState(newKey);
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<WriteResult | null>(null);
+  const [scanBusy, setScanBusy] = useState(false);
+  const [scanNotice, setScanNotice] = useState<{ ok: boolean; text: string } | null>(null);
+  const receiptInputRef = useRef<HTMLInputElement>(null);
 
   const totals = runningTotals(lines, currency);
   const fmt = (m: bigint) => formatMoney(m, currency);
   const balanced = totals.debit === totals.credit && totals.debit > BigInt(0);
+
+  async function scanReceipt(file: File | undefined) {
+    if (!file || scanBusy) return;
+    setScanBusy(true);
+    setScanNotice(null);
+    try {
+      const image = await shrinkReceiptPhoto(file);
+      const res = await fetch("/api/books/receipt", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ bookId, image }),
+        signal: AbortSignal.timeout(45_000),
+      });
+      const data = (await res.json()) as { ok?: boolean; draft?: ReceiptDraft; error?: string };
+      if (!res.ok || !data.ok || !data.draft) {
+        setScanNotice({
+          ok: false,
+          text: data.error ?? t("تعذّرت قراءة الفاتورة. اكتب القيد يدوياً.", "Could not read the receipt. Enter the entry manually."),
+        });
+        return;
+      }
+      const d = data.draft;
+      setTemplate(null);
+      setAdjusting(false);
+      if (d.date) setDate(d.date);
+      if (d.currency) setCurrency(d.currency);
+      const nextMemo = d.memo ?? (d.vendor ? `${t("فاتورة من", "Receipt from")} ${d.vendor}` : "");
+      if (nextMemo) setMemo(nextMemo);
+      setLines(receiptToLines(d, chart));
+      const baseNote = t(
+        "تمّت تعبئة مسوّدة القيد من صورة الفاتورة — راجع المبلغ والعملة والحسابات قبل الترحيل.",
+        "Draft filled from the receipt photo — verify the amount, currency, and accounts before posting.",
+      );
+      setScanNotice({
+        ok: true,
+        text: d.notes ? `${baseNote} (${d.notes})` : baseNote,
+      });
+    } catch {
+      setScanNotice({
+        ok: false,
+        text: t("تعذّر الاتصال أثناء قراءة الفاتورة. حاول ثانية أو اكتب القيد يدوياً.", "Connection failed while reading the receipt. Try again or type the entry manually."),
+      });
+    } finally {
+      setScanBusy(false);
+      if (receiptInputRef.current) receiptInputRef.current.value = "";
+    }
+  }
 
   function pick(tpl: EntryTemplate | null) {
     setResult(null);
@@ -137,6 +213,7 @@ export default function JournalEntryForm({
         setLines(template ? (fillTemplate(template, chart) ?? blankLines()) : blankLines());
         setDoc(null);
         setRate("");
+        setScanNotice(null);
         router.refresh();
       }
     } catch {
@@ -181,6 +258,52 @@ export default function JournalEntryForm({
 
   return (
     <div className="mt-6 space-y-6">
+      <section className="rounded-2xl border border-border bg-card p-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 className="text-sm font-bold">{t("تعبئة سريعة من صورة فاتورة", "Quick fill from a receipt photo")}</h2>
+            <p className="mt-0.5 text-xs text-muted">
+              {t(
+                "صوّر فاتورة السماد أو الوقود أو التقاوي ليقترح المساعد مسوّدة القيد، ثمّ راجعها وعدّلها قبل الترحيل.",
+                "Photograph a receipt or invoice to draft the entry fields automatically, then review and edit before posting.",
+              )}
+            </p>
+          </div>
+          <div>
+            <input
+              ref={receiptInputRef}
+              type="file"
+              accept="image/*"
+              capture="environment"
+              className="hidden"
+              onChange={(e) => scanReceipt(e.target.files?.[0])}
+            />
+            <button
+              type="button"
+              className={ghost}
+              disabled={scanBusy || busy}
+              onClick={() => receiptInputRef.current?.click()}
+            >
+              {scanBusy
+                ? t("جارٍ قراءة الفاتورة…", "Reading receipt…")
+                : t("🧾 اقرأ صورة الفاتورة", "🧾 Read receipt photo")}
+            </button>
+          </div>
+        </div>
+        {scanNotice && (
+          <p
+            role="status"
+            className={`mt-3 rounded-xl border p-2.5 text-xs ${
+              scanNotice.ok
+                ? "border-primary/40 bg-primary/5 text-foreground"
+                : "border-danger/40 bg-danger/5 text-danger"
+            }`}
+          >
+            {scanNotice.text}
+          </p>
+        )}
+      </section>
+
       <section>
         <h2 className="text-sm font-bold">{t("قيودٌ جاهزة", "Ready entries")}</h2>
         <p className="mt-1 text-xs text-muted">{t("نقرةٌ تملأ السطور، ثمّ اكتب المبلغ والبيان.", "One tap fills the lines; then write the amount and the description.")}</p>

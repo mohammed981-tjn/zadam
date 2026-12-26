@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { buildEngines, generateWithFallback } from "@/lib/engines";
+import { buildEngines, engineEnvFromProcess, generateWithFallback } from "@/lib/engines";
 import { activeProvider } from "@/lib/embedding";
 import { checkRateLimit, clientAddress } from "@/lib/rateLimit";
 import { bearerMatches } from "@/lib/cronAuth";
@@ -116,12 +116,8 @@ export async function GET(req: NextRequest) {
   const openRouterKey = process.env.OPENROUTER_API_KEY;
 
   const embedder = activeProvider();
-  const engines = buildEngines({
-    anthropicKey,
-    geminiKey,
-    openRouterKey,
-    openRouterModels: process.env.OPENROUTER_MODELS,
-  });
+  const engineEnv = engineEnvFromProcess();
+  const engines = buildEngines(engineEnv, "fast");
 
   const report = {
     checkedAt: new Date().toISOString(),
@@ -162,6 +158,12 @@ export async function GET(req: NextRequest) {
       ? { provider: embedder.model, minSimilarity: embedder.minSimilarity }
       : null,
     engineChain: engines.map((e) => redact(e.name)),
+    routedChains: {
+      fast: engines.map((e) => redact(e.name)),
+      complex: buildEngines(engineEnv, "complex").map((e) => redact(e.name)),
+      photo: buildEngines(engineEnv, "photo").map((e) => redact(e.name)),
+      structured: buildEngines(engineEnv, "structured").map((e) => redact(e.name)),
+    },
     // Named rather than merely masked: a key sitting in OPENROUTER_MODELS
     // produces "not a valid model ID" from the provider, which reads like a
     // stale model name and sends you looking in the wrong place entirely.

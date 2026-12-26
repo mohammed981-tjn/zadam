@@ -2,7 +2,16 @@
  * «صوّر وأسأل»: الصورة تُقبل بصيغها الثلاث وحدها وبحدّ حجمها، وما سواها يُرفض
  * قبل أن يصل إلى نموذج؛ والسلسلة لا ترسل صورةً إلى محرّكٍ لا يراها.
  */
-import { PHOTO_MAX_BASE64, PHOTO_SYSTEM_PROMPT, readImage } from "../src/lib/assistantPhoto";
+import {
+  formatPhotoReading,
+  parsePhotoReading,
+  PHOTO_MAX_BASE64,
+  PHOTO_READING_SCHEMA,
+  PHOTO_STRUCTURED_PROMPT,
+  PHOTO_SYSTEM_PROMPT,
+  photoReadingScriptText,
+  readImage,
+} from "../src/lib/assistantPhoto";
 import { generateWithFallback, type Engine } from "../src/lib/engines";
 
 let fail = 0;
@@ -25,6 +34,54 @@ ok(readImage("string") === "bad" && readImage(42) === "bad", "a wrong shape is r
 
 ok(PHOTO_SYSTEM_PROMPT.includes("لا تشخيص") && PHOTO_SYSTEM_PROMPT.includes("لا تذكر جرعة"), "the prompt forbids a diagnosis and a dose");
 ok(/الطبيب البيطريّ|البيطري/.test(PHOTO_SYSTEM_PROMPT) && /المرشد الزراعيّ|وقاية النباتات/.test(PHOTO_SYSTEM_PROMPT), "and sends the reader to the vet and the extension officer");
+ok(PHOTO_STRUCTURED_PROMPT.includes("JSON") && PHOTO_READING_SCHEMA.type === "OBJECT", "structured photo prompt and schema are defined");
+
+// ── القراءة المنظّمة للصورة (البند ٢١٠) ──
+const validReading = parsePhotoReading({
+  subject: "plant",
+  clear_photo: true,
+  observations: "تظهر **أوراق ذرة** بها اصفرار في الحواف وبقع بنية صغيرة.",
+  possibilities: ["نقص النيتروجين — يبدأ الاصفرار من الأوراق السفلية", "تبقع أوراق فطري — يظهر كبقع محددة الحواف"],
+  safe_next_steps: ["افحص رطوبة التربة والصرف", "اعزل الأوراق شديدة الإصابة وخذ عينة للمرشد"],
+  urgency: "soon",
+  who_to_consult: "المرشد الزراعي أو مكتب وقاية النباتات بالولاية.",
+  retake_tip: null,
+});
+ok(validReading !== null && validReading.urgency === "soon", "valid structured plant photo reading parses");
+ok(validReading !== null && !validReading.observations.includes("**"), "markdown formatting is stripped from observations");
+const formattedAr = validReading ? formatPhotoReading(validReading, "ar") : "";
+ok(formattedAr.startsWith("هذه قراءةٌ عامّة للصورة، لا تشخيص."), "Arabic formatted photo reading starts with the non-diagnosis notice");
+ok(formattedAr.includes("ما يظهر في الصورة") && formattedAr.includes("من يُسأل"), "and includes the structured sections");
+const formattedEn = validReading ? formatPhotoReading(validReading, "en") : "";
+ok(formattedEn.startsWith("This is a general reading of the photo, not a diagnosis."), "English formatted photo reading starts with the English notice");
+ok(validReading !== null && photoReadingScriptText(validReading).includes("المرشد الزراعي"), "script text helper aggregates fields for script checking");
+
+ok(
+  parsePhotoReading({
+    subject: "plant",
+    clear_photo: true,
+    observations: "ورقة خضراء",
+    possibilities: [],
+    safe_next_steps: [],
+    urgency: "normal",
+    who_to_consult: "المرشد",
+  }) === null,
+  "a clear plant photo with zero possibilities is rejected",
+);
+ok(
+  parsePhotoReading({
+    subject: "unclear",
+    clear_photo: false,
+    observations: "الصورة مهتزة وغير واضحة.",
+    possibilities: [],
+    safe_next_steps: [],
+    urgency: "normal",
+    who_to_consult: "المرشد الزراعي.",
+    retake_tip: "صوّر الورقة من مسافة قريبة في ضوء النهار.",
+  }) !== null,
+  "an unclear photo with empty possibilities and a retake tip is accepted",
+);
+ok(parsePhotoReading({ subject: "invalid", clear_photo: true, observations: "x", who_to_consult: "y", urgency: "normal" }) === null, "invalid subject enum is rejected");
 
 // ── السلسلة مع صورة ──
 const log: string[] = [];

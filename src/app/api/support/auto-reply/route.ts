@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { buildEngines, generateWithFallback } from "@/lib/engines";
+import { buildEngines, engineEnvFromProcess, generateWithFallback } from "@/lib/engines";
 import { retrieveRelevant, type RetrievableEntry } from "@/lib/retrieval";
 import { pageContextLine } from "@/lib/pageHelp";
 import { bearerMatches } from "@/lib/cronAuth";
@@ -81,12 +81,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ ok: false, error: "غير مُهيّأ" }, { status: 503 });
   }
 
-  const engines = buildEngines({
-    anthropicKey: process.env.ANTHROPIC_API_KEY,
-    geminiKey: process.env.GEMINI_API_KEY,
-    openRouterKey: process.env.OPENROUTER_API_KEY,
-    openRouterModels: process.env.OPENROUTER_MODELS,
-  });
+  const engines = buildEngines(engineEnvFromProcess(), "fast");
 
   if (engines.length === 0) {
     // Not an error: the platform simply cannot answer without a model, and the
