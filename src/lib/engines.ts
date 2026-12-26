@@ -42,6 +42,20 @@ export interface EngineImage {
   data: string;
 }
 
+/**
+ * OpenAPI-subset JSON Schema understood natively by Gemini `responseSchema`
+ * and included in the structured prompt for fallback engines.
+ */
+export interface JsonSchema {
+  type: "OBJECT" | "ARRAY" | "STRING" | "NUMBER" | "INTEGER" | "BOOLEAN";
+  description?: string;
+  enum?: readonly string[];
+  nullable?: boolean;
+  items?: JsonSchema;
+  properties?: Record<string, JsonSchema>;
+  required?: readonly string[];
+}
+
 export interface Engine {
   name: string;
   generate(system: string, user: string): Promise<string>;
@@ -52,6 +66,17 @@ export interface Engine {
    * picture it cannot see.
    */
   generateWithImage?(system: string, user: string, image: EngineImage): Promise<string>;
+  /**
+   * Structured JSON generation adhering to `schema`, optionally with an image.
+   * Gemini enforces the schema natively via `responseMimeType` + `responseSchema`;
+   * other engines enforce it via prompt + strict validation in `generateStructuredWithFallback`.
+   */
+  generateJson?(
+    system: string,
+    user: string,
+    schema: JsonSchema,
+    image?: EngineImage,
+  ): Promise<string>;
 }
 
 class EngineFailure extends Error {}
@@ -67,6 +92,10 @@ const ENGINE_TIMEOUT_MS = 25000;
  * Claude (Anthropic)
  * ------------------------------------------------------------------ */
 
+interface AnthropicOptions {
+  maxTokens?: number;
+}
+
 /**
  * The owner's Claude key (البند ١١٩، 21 أكتوبر: «هناك مفتاح كلاود جرّبه…
  * استفد منه في الشكاوى»). One engine serves the assistant, the photo
@@ -79,7 +108,12 @@ const ENGINE_TIMEOUT_MS = 25000;
  * is re-run on a sibling model inside the same call rather than failing here.
  * No retries: the chain itself is the retry.
  */
-function anthropicEngine(apiKey: string, model = "claude-opus-5-5"): Engine {
+function anthropicEngine(
+  apiKey: string,
+  model = "claude-opus-5-5",
+  opts: AnthropicOptions = {},
+): Engine {
+  const maxTokens = opts.maxTokens ?? 8000;
   const client = new Anthropic({ apiKey, timeout: ENGINE_TIMEOUT_MS, maxRetries: 0 });
   const call = async (system: string, content: Anthropic.Beta.BetaContentBlockParam[]): Promise<string> => {
     let res: Anthropic.Beta.BetaMessage;
@@ -88,7 +122,7 @@ function anthropicEngine(apiKey: string, model = "claude-opus-5-5"): Engine {
         model,
         // Thinking is always on for this model and counts against the cap, so
         // the cap leaves room for it and for the answer.
-        max_tokens: 8000,
+        max_tokens: maxTokens,
         output_config: { effort: "low" },
         betas: ["server-side-fallback-2026-07-01"],
         fallbacks: "default",
@@ -113,19 +147,31 @@ function anthropicEngine(apiKey: string, model = "claude-opus-5-5"): Engine {
     if (!text) throw new EngineFailure(`empty response (${res.stop_reason})`);
     return text;
   };
+  const buildContent = (user: string, image?: EngineImage): Anthropic.Beta.BetaContentBlockParam[] =>
+    image
+      ? [
+          {
+            type: "image",
+            // The route admits only JPEG, PNG and WebP (assistantPhoto.ts), all of which the API accepts.
+            source: {
+              type: "base64",
+              media_type: image.mime as "image/jpeg" | "image/png" | "image/webp",
+              data: image.data,
+            },
+          },
+          { type: "text", text: user },
+        ]
+      : [{ type: "text", text: user }];
   return {
     name: `anthropic/${model}`,
     generate: (system, user) => call(system, [{ type: "text", text: user }]),
     // The photo first, then the question, as the API's own examples order them.
-    generateWithImage: (system, user, image) =>
-      call(system, [
-        {
-          type: "image",
-          // The route admits only JPEG, PNG and WebP (assistantPhoto.ts), all of which the API accepts.
-          source: { type: "base64", media_type: image.mime as "image/jpeg" | "image/png" | "image/webp", data: image.data },
-        },
-        { type: "text", text: user },
-      ]),
+    generateWithImage: (system, user, image) => call(system, buildContent(user, image)),
+    generateJson: (system, user, schema, image) =>
+      call(
+        `${system}\n\nRespond ONLY with a single valid JSON object matching this schema (no markdown fences, no commentary):\n${JSON.stringify(schema)}`,
+        buildContent(user, image),
+      ),
   };
 }
 
@@ -133,9 +179,37 @@ function anthropicEngine(apiKey: string, model = "claude-opus-5-5"): Engine {
  * Gemini
  * ------------------------------------------------------------------ */
 
-function geminiEngine(apiKey: string, model = "gemini-flash-latest"): Engine {
+type GeminiThinkingLevel = "minimal" | "low" | "medium" | "high";
+
+interface GeminiOptions {
+  maxOutputTokens?: number;
+  thinkingLevel?: GeminiThinkingLevel;
+}
+
+function geminiEngine(
+  apiKey: string,
+  model = "gemini-flash-latest",
+  opts: GeminiOptions = {},
+): Engine {
+  const maxOutputTokens = opts.maxOutputTokens ?? 3072;
   type GeminiPart = { text: string } | { inline_data: { mime_type: string; data: string } };
-  const call = async (system: string, parts: GeminiPart[]): Promise<string> => {
+  const call = async (
+    system: string,
+    parts: GeminiPart[],
+    schema?: JsonSchema,
+  ): Promise<string> => {
+      const generationConfig: Record<string, unknown> = {
+        maxOutputTokens,
+        temperature: schema ? 0.2 : 0.3,
+      };
+      if (opts.thinkingLevel) {
+        generationConfig.thinkingConfig = { thinkingLevel: opts.thinkingLevel };
+      }
+      if (schema) {
+        generationConfig.responseMimeType = "application/json";
+        generationConfig.responseSchema = schema;
+      }
+
       const res = await fetch(
         `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
         {
@@ -150,7 +224,7 @@ function geminiEngine(apiKey: string, model = "gemini-flash-latest"): Engine {
           body: JSON.stringify({
             system_instruction: { parts: [{ text: system }] },
             contents: [{ role: "user", parts }],
-            generationConfig: { maxOutputTokens: 3072, temperature: 0.3 },
+            generationConfig,
           }),
           signal: AbortSignal.timeout(ENGINE_TIMEOUT_MS),
         },
@@ -187,6 +261,14 @@ function geminiEngine(apiKey: string, model = "gemini-flash-latest"): Engine {
     // The photo goes first, as Google's own examples order it; the question follows.
     generateWithImage: (system, user, image) =>
       call(system, [{ inline_data: { mime_type: image.mime, data: image.data } }, { text: user }]),
+    generateJson: (system, user, schema, image) =>
+      call(
+        system,
+        image
+          ? [{ inline_data: { mime_type: image.mime, data: image.data } }, { text: user }]
+          : [{ text: user }],
+        schema,
+      ),
   };
 }
 
@@ -282,24 +364,176 @@ function openRouterEngine(apiKey: string, models: string[]): Engine {
  * Assembling and running the chain
  * ------------------------------------------------------------------ */
 
+export type EngineTask = "default" | "fast" | "complex" | "photo" | "structured";
+
+export const DEFAULT_GEMINI_FAST_MODEL = "gemini-helium";
+export const DEFAULT_GEMINI_PINNED_FLASH = "gemini-3.8-flash";
+export const DEFAULT_GEMINI_STRONG_MODEL = "gemini-4-neon";
+export const DEFAULT_ANTHROPIC_FAST_MODEL = "claude-sonnet-5-5";
+export const DEFAULT_ANTHROPIC_STRONG_MODEL = "claude-opus-5-5";
+
 export interface EngineEnv {
   anthropicKey?: string;
   geminiKey?: string;
   openRouterKey?: string;
   /** Comma-separated override for the free pool. */
   openRouterModels?: string;
+  /** Optional model overrides so deployments can adjust models without a code change. */
+  geminiFastModel?: string;
+  geminiStrongModel?: string;
+  anthropicFastModel?: string;
+  anthropicStrongModel?: string;
+}
+
+/** Reads engine keys and optional model overrides from process.env in one place. */
+export function engineEnvFromProcess(
+  env: Record<string, string | undefined> = process.env,
+): EngineEnv {
+  return {
+    anthropicKey: env.ANTHROPIC_API_KEY,
+    geminiKey: env.GEMINI_API_KEY,
+    openRouterKey: env.OPENROUTER_API_KEY,
+    openRouterModels: env.OPENROUTER_MODELS,
+    geminiFastModel: env.GEMINI_FAST_MODEL,
+    geminiStrongModel: env.GEMINI_STRONG_MODEL,
+    anthropicFastModel: env.ANTHROPIC_FAST_MODEL,
+    anthropicStrongModel: env.ANTHROPIC_STRONG_MODEL,
+  };
+}
+
+const cleanModelId = (value: string | undefined, fallback: string): string => {
+  const trimmed = value?.trim();
+  return trimmed ? trimmed : fallback;
+};
+
+const COMPLEX_QUESTION_RE =
+  /جدوى|مقارنة|قارن|خطة\s+موسم|دراسة\s+اقتصادية|ميزانية|تمويل|شروط\s+التصدير|تحليل\s+تربة|برنامج\s+تسميد|أعراض\s+متعددة|خسائر|تخطيط|feasibility|compare|comparison|season\s+plan|export\s+requirements|budget|multi-step/i;
+
+/**
+ * Routes everyday text questions to the fast, lower-cost Gemini tier while
+ * reserving frontier reasoning models for long, multi-part, or planning/comparison
+ * prompts. Pure and synchronous — zero latency and zero extra API calls.
+ */
+export function classifyAssistantTask(question: string): "fast" | "complex" {
+  const trimmed = question.trim();
+  if (trimmed.length > 220) return "complex";
+  const questionMarks = (trimmed.match(/[؟?]/g) ?? []).length;
+  if (questionMarks >= 2) return "complex";
+  if (COMPLEX_QUESTION_RE.test(trimmed)) return "complex";
+  return "fast";
+}
+
+function appendOpenRouterEngines(engines: Engine[], env: EngineEnv): void {
+  if (!env.openRouterKey) return;
+  const configured = (env.openRouterModels ?? "")
+    .split(",")
+    .map((m) => m.trim())
+    .filter(Boolean);
+
+  const pool = configured.length > 0 ? configured : DEFAULT_OPENROUTER_MODELS;
+
+  // Split rather than truncate: OpenRouter caps one request's routing list at
+  // three, so a pool of five becomes two engines the chain falls through
+  // instead of two models nobody can reach.
+  for (let i = 0; i < pool.length; i += OPENROUTER_MODELS_PER_REQUEST) {
+    engines.push(
+      openRouterEngine(
+        env.openRouterKey,
+        pool.slice(i, i + OPENROUTER_MODELS_PER_REQUEST),
+      ),
+    );
+  }
+}
+
+function pushUniqueEngine(engines: Engine[], seen: Set<string>, engine: Engine): void {
+  if (seen.has(engine.name)) return;
+  seen.add(engine.name);
+  engines.push(engine);
 }
 
 /**
  * Builds the chain from whatever is configured. An absent key is not an error:
  * it means that engine is simply not part of the chain, so the platform runs on
  * one provider, or five, or none, without a code change.
+ *
+ * When `task` is supplied (البند ٢١٠):
+ * - `"fast"`: Gemini fast tier (`gemini-helium` → `gemini-3.8-flash`) with low
+ *   thinking budget leads, followed by Claude fast (`claude-sonnet-5-5`, 2048
+ *   tokens) and OpenRouter. Cuts cost and latency on everyday Q&A, translations
+ *   and support replies.
+ * - `"complex"`: Frontier reasoning (`gemini-4-neon` → `claude-opus-5-5`) leads,
+ *   then falls back through the fast tier and OpenRouter.
+ * - `"photo"`: Vision-capable models (`gemini-4-neon` → `claude-opus-5-5` →
+ *   `gemini-helium` → `gemini-3.8-flash`).
+ * - `"structured"`: Native Gemini JSON Schema models (`gemini-helium` →
+ *   `gemini-3.8-flash`) lead for receipt extraction and structured outputs, with
+ *   Claude JSON fallbacks behind them.
+ * - `"default"`: Preserves the original flat chain for legacy callers.
  */
-export function buildEngines(env: EngineEnv): Engine[] {
+export function buildEngines(env: EngineEnv, task: EngineTask = "default"): Engine[] {
   const engines: Engine[] = [];
+  const seen = new Set<string>();
+
+  const geminiFast = cleanModelId(env.geminiFastModel, DEFAULT_GEMINI_FAST_MODEL);
+  const geminiStrong = cleanModelId(env.geminiStrongModel, DEFAULT_GEMINI_STRONG_MODEL);
+  const anthropicFast = cleanModelId(env.anthropicFastModel, DEFAULT_ANTHROPIC_FAST_MODEL);
+  const anthropicStrong = cleanModelId(env.anthropicStrongModel, DEFAULT_ANTHROPIC_STRONG_MODEL);
+
+  if (task === "fast") {
+    if (env.geminiKey) {
+      pushUniqueEngine(engines, seen, geminiEngine(env.geminiKey, geminiFast, { maxOutputTokens: 2048, thinkingLevel: "low" }));
+      pushUniqueEngine(engines, seen, geminiEngine(env.geminiKey, DEFAULT_GEMINI_PINNED_FLASH, { maxOutputTokens: 2048, thinkingLevel: "low" }));
+    }
+    if (env.anthropicKey) {
+      pushUniqueEngine(engines, seen, anthropicEngine(env.anthropicKey, anthropicFast, { maxTokens: 2048 }));
+    }
+    appendOpenRouterEngines(engines, env);
+    return engines;
+  }
+
+  if (task === "complex") {
+    if (env.geminiKey) {
+      pushUniqueEngine(engines, seen, geminiEngine(env.geminiKey, geminiStrong, { maxOutputTokens: 3072, thinkingLevel: "medium" }));
+    }
+    if (env.anthropicKey) {
+      pushUniqueEngine(engines, seen, anthropicEngine(env.anthropicKey, anthropicStrong, { maxTokens: 4096 }));
+    }
+    if (env.geminiKey) {
+      pushUniqueEngine(engines, seen, geminiEngine(env.geminiKey, geminiFast, { maxOutputTokens: 3072, thinkingLevel: "medium" }));
+      pushUniqueEngine(engines, seen, geminiEngine(env.geminiKey, DEFAULT_GEMINI_PINNED_FLASH, { maxOutputTokens: 3072, thinkingLevel: "low" }));
+    }
+    appendOpenRouterEngines(engines, env);
+    return engines;
+  }
+
+  if (task === "photo") {
+    if (env.geminiKey) {
+      pushUniqueEngine(engines, seen, geminiEngine(env.geminiKey, geminiStrong, { maxOutputTokens: 3072, thinkingLevel: "low" }));
+    }
+    if (env.anthropicKey) {
+      pushUniqueEngine(engines, seen, anthropicEngine(env.anthropicKey, anthropicStrong, { maxTokens: 4096 }));
+    }
+    if (env.geminiKey) {
+      pushUniqueEngine(engines, seen, geminiEngine(env.geminiKey, geminiFast, { maxOutputTokens: 2048, thinkingLevel: "low" }));
+      pushUniqueEngine(engines, seen, geminiEngine(env.geminiKey, DEFAULT_GEMINI_PINNED_FLASH, { maxOutputTokens: 2048, thinkingLevel: "low" }));
+    }
+    return engines;
+  }
+
+  if (task === "structured") {
+    if (env.geminiKey) {
+      pushUniqueEngine(engines, seen, geminiEngine(env.geminiKey, geminiFast, { maxOutputTokens: 2048, thinkingLevel: "low" }));
+      pushUniqueEngine(engines, seen, geminiEngine(env.geminiKey, DEFAULT_GEMINI_PINNED_FLASH, { maxOutputTokens: 2048, thinkingLevel: "low" }));
+    }
+    if (env.anthropicKey) {
+      pushUniqueEngine(engines, seen, anthropicEngine(env.anthropicKey, anthropicFast, { maxTokens: 2048 }));
+      pushUniqueEngine(engines, seen, anthropicEngine(env.anthropicKey, anthropicStrong, { maxTokens: 4096 }));
+    }
+    return engines;
+  }
 
   if (env.anthropicKey) {
-    engines.push(anthropicEngine(env.anthropicKey));
+    engines.push(anthropicEngine(env.anthropicKey, anthropicStrong));
   }
 
   /*
@@ -325,30 +559,10 @@ export function buildEngines(env: EngineEnv): Engine[] {
    */
   if (env.geminiKey) {
     engines.push(geminiEngine(env.geminiKey));
-    engines.push(geminiEngine(env.geminiKey, "gemini-3.8-flash"));
+    engines.push(geminiEngine(env.geminiKey, DEFAULT_GEMINI_PINNED_FLASH));
   }
 
-  if (env.openRouterKey) {
-    const configured = (env.openRouterModels ?? "")
-      .split(",")
-      .map((m) => m.trim())
-      .filter(Boolean);
-
-    const pool =
-      configured.length > 0 ? configured : DEFAULT_OPENROUTER_MODELS;
-
-    // Split rather than truncate: OpenRouter caps one request's routing list at
-    // three, so a pool of five becomes two engines the chain falls through
-    // instead of two models nobody can reach.
-    for (let i = 0; i < pool.length; i += OPENROUTER_MODELS_PER_REQUEST) {
-      engines.push(
-        openRouterEngine(
-          env.openRouterKey,
-          pool.slice(i, i + OPENROUTER_MODELS_PER_REQUEST),
-        ),
-      );
-    }
-  }
+  appendOpenRouterEngines(engines, env);
 
   return engines;
 }
@@ -471,6 +685,93 @@ export async function generateWithFallback(
     } catch (err) {
       const reason = err instanceof Error ? err.message : String(err);
       console.error(`assistant: engine ${engine.name} failed — ${reason}`);
+      attempts.push({ engine: engine.name, reason });
+    }
+  }
+
+  return { result: null, attempts };
+}
+
+export interface StructuredEngineResult<T> {
+  data: T;
+  engine: string;
+  attempts: EngineAttempt[];
+}
+
+/**
+ * Extracts a JSON value from a model's raw output, tolerating optional markdown
+ * code fences or surrounding whitespace while rejecting unparseable text.
+ */
+export function extractJsonValue(raw: string): unknown {
+  const trimmed = raw.trim();
+  const unfenced = trimmed
+    .replace(/^```(?:json)?\s*/i, "")
+    .replace(/\s*```$/i, "")
+    .trim();
+  try {
+    return JSON.parse(unfenced);
+  } catch {
+    const start = unfenced.indexOf("{");
+    const end = unfenced.lastIndexOf("}");
+    if (start >= 0 && end > start) {
+      try {
+        return JSON.parse(unfenced.slice(start, end + 1));
+      } catch {
+        // fall through
+      }
+    }
+    throw new EngineFailure("invalid JSON response");
+  }
+}
+
+/**
+ * Runs structured JSON generation across the engine chain, validating every
+ * candidate with `parse` (and optional script guard) before accepting it.
+ * Invalid JSON or schema mismatches are treated as engine failures so the next
+ * provider in the chain gets a turn.
+ */
+export async function generateStructuredWithFallback<T>(
+  engines: Engine[],
+  system: string,
+  user: string,
+  schema: JsonSchema,
+  parse: (raw: unknown) => T | null,
+  options?: {
+    image?: EngineImage;
+    expect?: AnswerScript;
+    scriptText?: (value: T) => string;
+  },
+): Promise<{ result: StructuredEngineResult<T> | null; attempts: EngineAttempt[] }> {
+  const attempts: EngineAttempt[] = [];
+  const image = options?.image;
+  const usable = engines.filter((e) =>
+    image ? Boolean(e.generateJson && e.generateWithImage) : Boolean(e.generateJson),
+  );
+  if (usable.length === 0) {
+    attempts.push({
+      engine: "-",
+      reason: image
+        ? "no structured vision engine is configured"
+        : "no structured JSON engine is configured",
+    });
+  }
+
+  for (const engine of usable) {
+    try {
+      const raw = await engine.generateJson!(system, user, schema, image);
+      const parsedJson = extractJsonValue(raw);
+      const data = parse(parsedJson);
+      if (data === null) {
+        throw new EngineFailure("structured response failed schema validation");
+      }
+      if (options?.scriptText) {
+        const wrong = wrongScriptReason(options.scriptText(data), options.expect ?? "ar");
+        if (wrong) throw new EngineFailure(wrong);
+      }
+      return { result: { data, engine: engine.name, attempts }, attempts };
+    } catch (err) {
+      const reason = err instanceof Error ? err.message : String(err);
+      console.error(`assistant: structured engine ${engine.name} failed — ${reason}`);
       attempts.push({ engine: engine.name, reason });
     }
   }

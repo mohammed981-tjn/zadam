@@ -8,8 +8,23 @@ import {
   type SemanticMatch,
 } from "@/lib/retrieval";
 import { activeProvider, embedQuestion } from "@/lib/embedding";
-import { buildEngines, generateWithFallback } from "@/lib/engines";
-import { PHOTO_DEFAULT_QUESTION, PHOTO_SYSTEM_PROMPT, readImage } from "@/lib/assistantPhoto";
+import {
+  buildEngines,
+  classifyAssistantTask,
+  engineEnvFromProcess,
+  generateStructuredWithFallback,
+  generateWithFallback,
+} from "@/lib/engines";
+import {
+  formatPhotoReading,
+  parsePhotoReading,
+  PHOTO_DEFAULT_QUESTION,
+  PHOTO_READING_SCHEMA,
+  PHOTO_STRUCTURED_PROMPT,
+  PHOTO_SYSTEM_PROMPT,
+  photoReadingScriptText,
+  readImage,
+} from "@/lib/assistantPhoto";
 import {
   answerLocally,
   bestEffortAnswer,
@@ -115,12 +130,10 @@ export async function POST(req: NextRequest) {
   // serves embeddings, and the provider that embeds may not be the one that
   // answers. Either being absent costs its own half and nothing more.
   const embedder = activeProvider();
-  const engines = buildEngines({
-    anthropicKey: process.env.ANTHROPIC_API_KEY,
-    geminiKey: process.env.GEMINI_API_KEY,
-    openRouterKey: process.env.OPENROUTER_API_KEY,
-    openRouterModels: process.env.OPENROUTER_MODELS,
-  });
+  const engineEnv = engineEnvFromProcess();
+  const engines = buildEngines(engineEnv, "fast");
+  const complexEngines = buildEngines(engineEnv, "complex");
+  const photoEngines = buildEngines(engineEnv, "photo");
 
   /**
    * An answer the platform wrote in Arabic, in the reader's language.
@@ -329,15 +342,41 @@ export async function POST(req: NextRequest) {
         await logQuestion(false, `budget_${photoBudget}`);
         return budgetRefusal(photoBudget);
       }
+      const photoScript = locale === "en" ? "en" : "ar";
+      const photoUserPrompt = `${pageContext ? `${pageContext}\n\n` : ""}مقتطفات من قاعدة معرفة سوداقري قد تخصّ الصورة (JSON):\n${JSON.stringify(matched.slice(0, 6))}\n\nسؤال الزائر مع الصورة: ${question}`;
+
+      const structured = await generateStructuredWithFallback(
+        photoEngines,
+        photoScript === "en" ? PHOTO_STRUCTURED_PROMPT + ENGLISH_ANSWER : PHOTO_STRUCTURED_PROMPT,
+        photoUserPrompt,
+        PHOTO_READING_SCHEMA,
+        parsePhotoReading,
+        {
+          image,
+          expect: photoScript,
+          scriptText: photoReadingScriptText,
+        },
+      );
+
+      if (structured.result) {
+        const photoAnswer = formatPhotoReading(structured.result.data, photoScript);
+        await logQuestion(true, "photo", photoAnswer);
+        return NextResponse.json({
+          answer: photoAnswer,
+          source: "photo",
+          structured: structured.result.data,
+        });
+      }
+
       const { result, attempts } = await generateWithFallback(
-        engines,
-        locale === "en" ? PHOTO_SYSTEM_PROMPT + ENGLISH_ANSWER : PHOTO_SYSTEM_PROMPT,
-        `${pageContext ? `${pageContext}\n\n` : ""}مقتطفات من قاعدة معرفة سوداقري قد تخصّ الصورة (JSON):\n${JSON.stringify(matched.slice(0, 6))}\n\nسؤال الزائر مع الصورة: ${question}`,
+        photoEngines,
+        photoScript === "en" ? PHOTO_SYSTEM_PROMPT + ENGLISH_ANSWER : PHOTO_SYSTEM_PROMPT,
+        photoUserPrompt,
         image,
-        locale === "en" ? "en" : "ar",
+        photoScript,
       );
       if (!result) {
-        console.error("assistant: photo answer failed", attempts);
+        console.error("assistant: photo answer failed", [...structured.attempts, ...attempts]);
         await logQuestion(false, "photo_failed");
         return NextResponse.json(
           {
@@ -472,10 +511,14 @@ export async function POST(req: NextRequest) {
     const knowledgeContext = JSON.stringify(ranked);
 
     const budget = await checkModelBudget(clientAddress(req.headers));
+    const textEngines =
+      classifyAssistantTask(question) === "complex" && complexEngines.length > 0
+        ? complexEngines
+        : engines;
     const { result, attempts } =
       budget === "ok"
         ? await generateWithFallback(
-            engines,
+            textEngines,
             locale === "en" ? SYSTEM_PROMPT + ENGLISH_ANSWER : SYSTEM_PROMPT,
             // The page context goes first when there is one: a vague question is
             // resolved against the screen the visitor is looking at before anything

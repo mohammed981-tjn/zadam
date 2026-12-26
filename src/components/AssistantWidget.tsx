@@ -10,7 +10,15 @@ import { collectTranscript, recognitionCtor, speechErrorText, speechLang, type R
 import { brandForSpeech } from "@/lib/speechName";
 import { useLocale } from "./LocaleProvider";
 
-type Msg = { role: "user" | "assistant"; text: string; source?: string; image?: string };
+import type { PhotoUrgency } from "@/lib/assistantPhoto";
+
+type Msg = {
+  role: "user" | "assistant";
+  text: string;
+  source?: string;
+  image?: string;
+  urgency?: PhotoUrgency;
+};
 
 /** The photo as it goes to the server (base64 JPEG) and as it is shown back (a data URL). */
 type Photo = { mime: string; data: string; preview: string };
@@ -236,6 +244,10 @@ export default function AssistantWidget() {
           role: "assistant",
           text: data.answer ?? data.error ?? t("حدث خطأ غير متوقع", "Something unexpected went wrong"),
           source: data.answer ? data.source : undefined,
+          urgency:
+            data.structured && (data.structured.urgency === "urgent" || data.structured.urgency === "soon" || data.structured.urgency === "normal")
+              ? data.structured.urgency
+              : undefined,
         },
       ]);
       if (userTurns === 2 && !leadResult) setShowLeadForm(true);
@@ -360,6 +372,19 @@ export default function AssistantWidget() {
                   {m.image && (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={m.image} alt="" className="mb-1 max-h-40 rounded-lg" />
+                  )}
+                  {m.urgency && m.urgency !== "normal" && (
+                    <p
+                      className={`mb-1.5 inline-block rounded-full px-2 py-0.5 text-[0.7rem] font-semibold ${
+                        m.urgency === "urgent"
+                          ? "bg-danger/15 text-danger"
+                          : "bg-primary/15 text-primary"
+                      }`}
+                    >
+                      {m.urgency === "urgent"
+                        ? t("تنبيه عاجل — يُنصح بالتواصل فوراً مع المختصّ", "Urgent — contact a specialist promptly")
+                        : t("يُنصح بالمتابعة قريباً مع المختصّ", "Follow up soon with a specialist")}
+                    </p>
                   )}
                   <p className="whitespace-pre-wrap">{m.text}</p>
                   {m.role === "assistant" && m.text.length > 20 && (

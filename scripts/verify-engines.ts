@@ -12,9 +12,13 @@
 
 import {
   buildEngines,
+  classifyAssistantTask,
+  extractJsonValue,
+  generateStructuredWithFallback,
   generateWithFallback,
   wrongScriptReason,
   type Engine,
+  type JsonSchema,
 } from "../src/lib/engines";
 
 let fail = 0;
@@ -311,6 +315,109 @@ const afterBlank = await generateWithFallback([blank, good("b")], "s", "u");
 ok(
   afterBlank.result?.engine === "blank" || afterBlank.result?.engine === "b",
   "an empty answer does not crash the chain",
+);
+
+section("F) التوجيه الذكيّ حسب المهمّة (البند ٢١٠)");
+
+const allKeys = { anthropicKey: "a", geminiKey: "g", openRouterKey: "o" };
+const fastChain = buildEngines(allKeys, "fast");
+ok(
+  fastChain[0].name === "gemini/gemini-helium" &&
+    fastChain[1].name === "gemini/gemini-3.8-flash" &&
+    fastChain[2].name === "anthropic/claude-sonnet-5-5" &&
+    fastChain[3].name.startsWith("openrouter/"),
+  "fast task leads with gemini-helium -> gemini-3.8-flash -> claude-sonnet-5-5 -> openrouter",
+);
+
+const complexChain = buildEngines(allKeys, "complex");
+ok(
+  complexChain[0].name === "gemini/gemini-4-neon" &&
+    complexChain[1].name === "anthropic/claude-opus-5-5" &&
+    complexChain[2].name === "gemini/gemini-helium" &&
+    complexChain[3].name === "gemini/gemini-3.8-flash",
+  "complex task leads with gemini-4-neon -> claude-opus-5-5 then falls back through fast tier",
+);
+
+const photoChain = buildEngines(allKeys, "photo");
+ok(
+  photoChain.every((e) => typeof e.generateWithImage === "function" && typeof e.generateJson === "function") &&
+    photoChain[0].name === "gemini/gemini-4-neon" &&
+    photoChain[1].name === "anthropic/claude-opus-5-5",
+  "photo task includes only vision+JSON capable engines, starting with gemini-4-neon -> claude-opus-5-5",
+);
+
+const structuredChain = buildEngines(allKeys, "structured");
+ok(
+  structuredChain[0].name === "gemini/gemini-helium" &&
+    structuredChain[1].name === "gemini/gemini-3.8-flash" &&
+    structuredChain[2].name === "anthropic/claude-sonnet-5-5" &&
+    structuredChain.every((e) => typeof e.generateJson === "function"),
+  "structured task leads with Gemini native JSON schema models, then Claude JSON fallbacks",
+);
+
+const deduped = buildEngines(
+  { geminiKey: "g", geminiFastModel: "gemini-3.8-flash", anthropicKey: "a", anthropicFastModel: "claude-opus-5-5" },
+  "structured",
+);
+ok(
+  new Set(deduped.map((e) => e.name)).size === deduped.length && deduped.length === 2,
+  "env overrides deduplicate cleanly so the same model is never tried twice",
+);
+
+ok(classifyAssistantTask("متى أزرع السمسم في القضارف؟") === "fast", "short everyday crop question routes to fast");
+ok(classifyAssistantTask("قارن بين زراعة القمح والذرة من حيث الجدوى والمياه في الجزيرة") === "complex", "comparison/feasibility question routes to complex");
+ok(classifyAssistantTask("متى أروي؟ وما نوع السماد المناسب؟") === "complex", "multi-question prompt routes to complex");
+ok(classifyAssistantTask("سؤال طويل ".repeat(40)) === "complex", "long prompt (>220 chars) routes to complex");
+
+section("G) المخرجات المنظّمة JSON Fallback (البند ٢١٠)");
+
+const sampleSchema: JsonSchema = {
+  type: "OBJECT",
+  properties: { title: { type: "STRING" } },
+  required: ["title"],
+};
+ok((extractJsonValue('{"title":"قمح"}') as { title: string }).title === "قمح", "extractJsonValue reads plain JSON");
+ok((extractJsonValue('```json\n{"title":"سمسم"}\n```') as { title: string }).title === "سمسم", "extractJsonValue strips markdown json fences");
+ok((extractJsonValue('النتيجة: {"title":"ذرة"} انتهى') as { title: string }).title === "ذرة", "extractJsonValue extracts JSON object wrapped in prose");
+
+const badJsonEngine: Engine = {
+  name: "bad-json",
+  generate: async () => "x",
+  generateJson: async () => "not json at all",
+};
+const badSchemaEngine: Engine = {
+  name: "bad-schema",
+  generate: async () => "x",
+  generateJson: async () => '{"wrong": 1}',
+};
+const cjkJsonEngine: Engine = {
+  name: "cjk-json",
+  generate: async () => "x",
+  generateJson: async () => '{"title":"قمح 不是"}',
+};
+const goodJsonEngine: Engine = {
+  name: "good-json",
+  generate: async () => "x",
+  generateJson: async () => '{"title":"قمح الجزيرة"}',
+};
+const parseTitle = (raw: unknown): { title: string } | null =>
+  raw && typeof raw === "object" && typeof (raw as { title?: unknown }).title === "string"
+    ? { title: (raw as { title: string }).title }
+    : null;
+
+const structuredRes = await generateStructuredWithFallback(
+  [badJsonEngine, badSchemaEngine, cjkJsonEngine, goodJsonEngine],
+  "s",
+  "u",
+  sampleSchema,
+  parseTitle,
+  { expect: "ar", scriptText: (v) => v.title },
+);
+ok(
+  structuredRes.result?.engine === "good-json" &&
+    structuredRes.result.data.title === "قمح الجزيرة" &&
+    structuredRes.attempts.length === 3,
+  "structured fallback skips invalid JSON, schema mismatch, and CJK leaks to reach the good engine",
 );
 }
 
